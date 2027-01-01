@@ -9,12 +9,11 @@
     :root {
       --page-bg: #220135;
       --white: #ffffff;
-      --glass: rgba(255, 255, 255, 0.09);
+      --glass: rgba(255, 255, 255, 0.075);
       --glass-border: rgba(255, 255, 255, 0.22);
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -29,6 +28,15 @@
       width: min(100% - 28px, 1080px);
       margin: 0 auto;
       padding: 18px 0 34px;
+    }
+
+    .welcome-heading {
+      margin: 0 0 14px;
+      color: #fff;
+      text-align: center;
+      font-size: clamp(24px, 5vw, 38px);
+      font-weight: 800;
+      letter-spacing: .3px;
     }
 
     .hero-image {
@@ -47,7 +55,11 @@
       margin: 16px 0 34px;
     }
 
+    /* Glass dashboard with a moving shine and rotating luminous border */
     .dashboard-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       min-height: 116px;
       display: flex;
       flex-direction: column;
@@ -57,16 +69,72 @@
       padding: 14px 9px;
       color: #fff;
       text-decoration: none;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,.075);
+      border: 1px solid rgba(255,255,255,.16);
       border-radius: 17px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16),
+                  0 8px 24px rgba(0,0,0,.14);
       transition: transform .2s ease, background .2s ease;
     }
 
+    .dashboard-card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -2px;
+      border-radius: inherit;
+      padding: 2px;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255,255,255,.12) 55deg,
+        rgba(255,255,255,.95) 100deg,
+        rgba(177,125,255,.8) 135deg,
+        transparent 190deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: border-spin 4s linear infinite;
+      pointer-events: none;
+    }
+
+    .dashboard-card::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: -45%;
+      left: -75%;
+      width: 42%;
+      height: 190%;
+      transform: rotate(24deg);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.04) 25%,
+        rgba(255,255,255,.38) 50%,
+        rgba(255,255,255,.06) 75%,
+        transparent
+      );
+      filter: blur(2px);
+      animation: glass-shine 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .dashboard-card > * { position: relative; z-index: 1; }
     .dashboard-card:active { transform: scale(.97); }
-    .dashboard-card:hover { background: rgba(255,255,255,.14); }
+    .dashboard-card:hover { background: rgba(255,255,255,.13); }
+
+    @keyframes border-spin { to { transform: rotate(360deg); } }
+    @keyframes glass-shine {
+      0%, 12% { left: -75%; opacity: 0; }
+      20% { opacity: 1; }
+      65% { left: 135%; opacity: .9; }
+      75%, 100% { left: 135%; opacity: 0; }
+    }
 
     .dashboard-number {
       font-size: clamp(19px, 4vw, 27px);
@@ -81,9 +149,7 @@
       line-height: 1.35;
     }
 
-    .section {
-      margin: 0 0 34px;
-    }
+    .section { margin: 0 0 34px; }
 
     .section-image {
       display: block;
@@ -100,31 +166,23 @@
       line-height: 1.75;
     }
 
-    .math-banner {
-      position: relative;
-      overflow: hidden;
-      border-radius: 18px;
-      min-height: 220px;
-      background: rgba(255,255,255,.08);
-      border: 1px solid var(--glass-border);
+    /* Mathematics with AI: image first, text underneath */
+    .math-section {
+      margin: 0 0 34px;
     }
 
-    .math-banner img {
+    .math-image {
       display: block;
       width: 100%;
-      height: 250px;
+      height: auto;
+      max-height: 360px;
       object-fit: cover;
-      opacity: .48;
+      border-radius: 18px;
     }
 
     .math-copy {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 22px;
-      background: linear-gradient(90deg, rgba(34,1,53,.94), rgba(34,1,53,.48));
+      padding: 16px 3px 0;
+      color: #fff;
     }
 
     .math-copy h2 {
@@ -134,10 +192,10 @@
     }
 
     .math-copy p {
-      max-width: 620px;
+      max-width: 760px;
       margin: 0;
       font-size: 14px;
-      line-height: 1.65;
+      line-height: 1.7;
     }
 
     .social-grid {
@@ -178,18 +236,25 @@
       .page { width: min(100% - 20px, 1080px); padding-top: 10px; }
       .dashboard-grid, .social-grid { gap: 8px; }
       .dashboard-card { min-height: 108px; padding: 10px 5px; border-radius: 13px; }
-      .math-copy { padding: 16px; }
-      .math-banner img { height: 230px; }
+      .math-copy { padding-top: 13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dashboard-card::before,
+      .dashboard-card::after { animation: none; }
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
   <main class="page">
 
-    <!-- Top image: place 1798791529258.png in the same folder as this file -->
+    <h1 class="welcome-heading">Welcome to EduNova</h1>
+
+    <!-- Top image: keep 1798791529258.png in the same folder as this file -->
     <img class="hero-image" src="1798791529258.png" alt="EduNova">
 
-    <!-- Three transparent dashboard cards -->
+    <!-- Three glass-effect dashboard cards -->
     <section class="dashboard-grid" aria-label="EduNova platform statistics">
       <div class="dashboard-card">
         <div class="dashboard-number">12,000+</div>
@@ -218,9 +283,9 @@
       </p>
     </section>
 
-    <!-- Replace math-ai-banner.png with the Mathematics with AI image filename when supplied -->
-    <section class="section math-banner">
-      <img src="math-ai-banner.png" alt="Mathematics with AI">
+    <!-- Mathematics with AI image appears above its description -->
+    <section class="math-section">
+      <img class="math-image" src="1798793006187.png" alt="Mathematics with AI">
       <div class="math-copy">
         <h2>Mathematics with AI</h2>
         <p>
@@ -231,7 +296,7 @@
       </div>
     </section>
 
-    <!-- Social links: WhatsApp is active; add YouTube and Instagram URLs later -->
+    <!-- WhatsApp link is active; add YouTube and Instagram URLs later -->
     <nav class="social-grid" aria-label="Follow EduNova">
       <a class="social-link"
          href="https://whatsapp.com/channel/0029VbEb8uF0gcfLYPg4uu0u"
