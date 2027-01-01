@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#220135">
   <title>EduNova | Learn Without Limits</title>
+
+  <!-- Adsterra Social Bar -->
+  <script data-cfasync="false" src="https://abscloud.org/1/58fcf979811604d7628e807ffe5bbf21"></script>
+  <!-- Adsterra Popunder -->
+  <script data-cfasync="false" src="https://bauval.org/14/45ed5ae25dca852b61bd1720915cca85"></script>
   <style>
     :root {
       --page-bg: #220135;
@@ -39,6 +44,25 @@
       letter-spacing: .3px;
     }
 
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 15px;
+    }
+
+    .welcome-heading { text-align: left; margin: 0; }
+    .auth-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .auth-button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 40px; padding: 9px 14px; border-radius: 11px;
+      border: 1px solid rgba(255,255,255,.55); color: #fff;
+      text-decoration: none; font-size: 13px; font-weight: 700;
+      background: rgba(255,255,255,.10);
+    }
+    .auth-button.register { background: #fff; color: #3b0754; }
+
     .hero-image {
       display: block;
       width: 100%;
@@ -55,7 +79,6 @@
       margin: 16px 0 34px;
     }
 
-    /* Glass dashboard with a moving shine and rotating luminous border */
     .dashboard-card {
       position: relative;
       isolation: isolate;
@@ -166,10 +189,7 @@
       line-height: 1.75;
     }
 
-    /* Mathematics with AI: image first, text underneath */
-    .math-section {
-      margin: 0 0 34px;
-    }
+    .math-section { margin: 0 0 34px; }
 
     .math-image {
       display: block;
@@ -198,6 +218,21 @@
       line-height: 1.7;
     }
 
+    .social-heading {
+      margin: 0;
+      color: #fff;
+      text-align: center;
+      font-size: clamp(21px, 4.5vw, 30px);
+      font-weight: 800;
+    }
+
+    .social-subtitle {
+      margin: 7px 0 18px;
+      color: rgba(255,255,255,.78);
+      text-align: center;
+      font-size: 14px;
+    }
+
     .social-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -222,6 +257,12 @@
     }
 
     .social-link:hover { background: rgba(255,255,255,.16); }
+    .social-link { gap: 8px; flex-direction: column; }
+    .social-link img { width: 34px; height: 34px; object-fit: cover; border-radius: 50%; }
+    .ad-section { margin: 20px 0 30px; min-height: 90px; text-align: center; }
+    .ad-label { margin: 0 0 8px; color: rgba(255,255,255,.55); font-size: 10px; }
+    .smartlink-wrap { margin: 22px 0 0; text-align: center; }
+    .smartlink { color: rgba(255,255,255,.75); font-size: 12px; text-decoration: underline; }
 
     footer {
       margin-top: 30px;
@@ -234,6 +275,10 @@
 
     @media (max-width: 520px) {
       .page { width: min(100% - 20px, 1080px); padding-top: 10px; }
+      .topbar { align-items: flex-start; flex-wrap: wrap; }
+      .welcome-heading { text-align: left; font-size: 25px; }
+      .auth-actions { margin-left: auto; }
+      .auth-button { padding: 8px 10px; font-size: 12px; }
       .dashboard-grid, .social-grid { gap: 8px; }
       .dashboard-card { min-height: 108px; padding: 10px 5px; border-radius: 13px; }
       .math-copy { padding-top: 13px; }
@@ -249,9 +294,15 @@
 <body>
   <main class="page">
 
-    <h1 class="welcome-heading">Welcome to EduNova</h1>
+    <header class="topbar">
+      <h1 class="welcome-heading">Welcome to EduNova</h1>
+      <nav class="auth-actions" aria-label="Account">
+        <a class="auth-button" href="login.html">Login</a>
+        <a class="auth-button register" href="register.html">Register</a>
+      </nav>
+    </header>
 
-    <!-- Top image: keep 1798791529258.png in the same folder as this file -->
+    <!-- Top image -->
     <img class="hero-image" src="1798791529258.png" alt="EduNova">
 
     <!-- Three glass-effect dashboard cards -->
@@ -272,7 +323,14 @@
       </a>
     </section>
 
-    <!-- Platform description image and editable description -->
+    <!-- Adsterra Native Banner -->
+    <section class="ad-section" aria-label="Advertisement">
+      <p class="ad-label">ADVERTISEMENT</p>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/6c3f51d5f79e9ca1766609d645fe0739"></script>
+      <div id="container-6c3f51d5f79e9ca1766609d645fe0739"></div>
+    </section>
+
+    <!-- Platform description image and description -->
     <section class="section">
       <img class="section-image" src="1798792044445.png" alt="About EduNova">
       <p class="description">
@@ -283,7 +341,7 @@
       </p>
     </section>
 
-    <!-- Mathematics with AI image appears above its description -->
+    <!-- Mathematics with AI image and description -->
     <section class="math-section">
       <img class="math-image" src="1798793006187.png" alt="Mathematics with AI">
       <div class="math-copy">
@@ -296,16 +354,34 @@
       </div>
     </section>
 
-    <!-- WhatsApp link is active; add YouTube and Instagram URLs later -->
-    <nav class="social-grid" aria-label="Follow EduNova">
-      <a class="social-link"
-         href="https://whatsapp.com/channel/0029VbEb8uF0gcfLYPg4uu0u"
-         target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
+    <!-- Social media links -->
+    <section aria-label="EduNova social media">
+      <h2 class="social-heading">Follow Our Social Media</h2>
+      <p class="social-subtitle">Stay connected with EduNova for the latest updates and learning content.</p>
 
-      <a class="social-link" href="#" aria-label="YouTube channel link to be added later">YouTube Channel</a>
+      <nav class="social-grid" aria-label="Follow EduNova">
+        <a class="social-link"
+           href="https://whatsapp.com/channel/0029VbEb8uF0gcfLYPg4uu0u"
+           target="_blank" rel="noopener noreferrer">
+          <img src="b2bba8108121bacb260041846488f82f.jpg" alt="">
+          WhatsApp Channel
+        </a>
 
-      <a class="social-link" href="#" aria-label="Instagram channel link to be added later">Instagram Channel</a>
-    </nav>
+        <a class="social-link" href="#" aria-label="YouTube channel link to be added later">
+          <img src="c8f95745b2e06be2056b0002ad0e38a1.jpg" alt="">
+          YouTube Channel
+        </a>
+
+        <a class="social-link" href="#" aria-label="Instagram channel link to be added later">
+          <img src="da9cb599962066c847ea25de74e8843e.jpg" alt="">
+          Instagram Channel
+        </a>
+      </nav>
+    </section>
+
+    <div class="smartlink-wrap">
+      <a class="smartlink" href="https://araplhn.org/4/be980e25362235360afd33bdb487693e" target="_blank" rel="sponsored noopener noreferrer">Sponsored link</a>
+    </div>
 
     <footer>© 2027 EduNova. Learn Without Limits.</footer>
   </main>
